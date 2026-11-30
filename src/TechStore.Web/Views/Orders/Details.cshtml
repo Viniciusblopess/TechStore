@@ -1,0 +1,19 @@
+@model Order
+@{
+    ViewData["Title"] = $"Pedido #{Model.Id}";
+}
+<nav class="breadcrumbs" aria-label="Navegação estrutural"><a asp-controller="Home" asp-action="Index">Início</a><span>›</span><a asp-action="Index">Meus pedidos</a><span>›</span><span>Pedido #@Model.Id</span></nav>
+<section class="page-heading order-detail-heading"><div><div class="eyebrow">PEDIDO REGISTRADO</div><h1>Pedido #@Model.Id</h1><p>Realizado em @Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy 'às' HH:mm")</p></div><span class="status-pill status-@Model.Status.ToString().ToLowerInvariant()">@Model.Status.DisplayName()</span></section>
+<div class="order-detail-layout">
+    <section class="panel">
+        <h2>Itens do pedido</h2>
+        <div class="order-item-list">
+            @foreach (var item in Model.Items)
+            {
+                <div class="order-item-row"><div><strong>@item.ProductName</strong><span>@item.Quantity unidade(s) · @item.UnitPrice.ToString("C", CultureInfo.GetCultureInfo("pt-BR")) cada</span></div><strong>@((item.Quantity * item.UnitPrice).ToString("C", CultureInfo.GetCultureInfo("pt-BR")))</strong></div>
+            }
+        </div>
+        <div class="summary-total"><span>Total</span><strong>@Model.Total.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</strong></div>
+    </section>
+    <aside class="panel"><h2>Entrega</h2><p class="address-display">@Model.ShippingAddress</p><div class="notice-box"><strong>Status do pedido</strong><span>A equipe atualizará o andamento do pedido nesta página.</span></div><a class="link-arrow" asp-action="Index">← Voltar aos meus pedidos</a></aside>
+</div>

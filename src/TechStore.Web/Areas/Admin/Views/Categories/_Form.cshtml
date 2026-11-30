@@ -1,0 +1,5 @@
+@model CategoryFormViewModel
+<div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+<div class="field"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="field-error"></span></div>
+<div class="field"><label asp-for="Description"></label><textarea asp-for="Description" rows="4" class="form-control"></textarea><span asp-validation-for="Description" class="field-error"></span></div>
+<label class="check-field"><input asp-for="IsActive" class="form-check-input" /> Categoria ativa no catálogo</label>

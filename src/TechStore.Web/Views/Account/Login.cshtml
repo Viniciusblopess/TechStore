@@ -1,0 +1,20 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+<section class="auth-layout">
+    <div class="auth-aside"><span class="auth-aside-mark">T</span><div class="eyebrow eyebrow-light">SUA TECHSTORE</div><h1>Bom ter você<br />por aqui.</h1><p>Acesse sua conta para acompanhar pedidos e continuar suas compras.</p></div>
+    <div class="auth-card">
+        <div class="eyebrow">ACESSO À CONTA</div><h2>Entrar</h2><p class="muted">Use seu e-mail e sua senha.</p>
+        <form asp-action="Login" method="post" class="stack-form">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="field"><label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="field-error"></span></div>
+            <div class="field"><label asp-for="Password"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="field-error"></span></div>
+            <label class="check-field"><input asp-for="RememberMe" class="form-check-input" /> Manter conectado neste dispositivo</label>
+            <button class="btn btn-primary w-100" type="submit">Entrar na conta</button>
+        </form>
+        <div class="auth-switch">Ainda não tem uma conta? <a asp-action="Register">Criar cadastro</a></div>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

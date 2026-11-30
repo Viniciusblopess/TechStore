@@ -1,0 +1,6 @@
+@model Product
+@{
+    ViewData["Title"] = "Excluir produto";
+}
+<section class="page-heading"><div class="eyebrow">EXCLUSÃO</div><h1>Excluir produto</h1><p>Confirme a ação para continuar.</p></section>
+<section class="panel confirm-panel"><div class="confirm-icon">!</div><h2>@Model.Name</h2><p>Categoria: @Model.Category?.Name · Estoque: @Model.StockQuantity unidade(s)</p><p class="muted">Se houver venda registrada, o produto será inativado e o histórico será preservado. Sem vendas, o registro será removido do banco.</p><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions"><a class="button button-secondary" asp-action="Index">Voltar</a><button class="button button-danger" type="submit">Confirmar exclusão</button></form></section>

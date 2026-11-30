@@ -1,0 +1,103 @@
+@using TechStore.Web.Models
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TechStore</title>
+    <meta name="description" content="TechStore: eletrônicos e informática com busca simples e estoque atualizado." />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex min-vh-100 flex-column">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg bg-white py-3">
+            <div class="container">
+                <a class="navbar-brand brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="TechStore, página inicial">
+                    <span class="brand-mark">T</span><span>Tech<span class="brand-accent">Store</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Abrir menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <form class="d-flex flex-grow-1 mx-lg-4 my-3 my-lg-0" asp-area="" asp-controller="Products" asp-action="Index" method="get" role="search">
+                        <label class="visually-hidden" for="header-search">Buscar produtos</label>
+                        <input class="form-control" id="header-search" type="search" name="q" placeholder="O que você está procurando?" />
+                        <button class="btn btn-primary ms-2" type="submit" aria-label="Buscar">Buscar</button>
+                    </form>
+                    <div class="navbar-nav flex-row flex-wrap align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole(Roles.Admin))
+                            {
+                                <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Painel</a>
+                            }
+                            else
+                            {
+                                <a class="nav-link" asp-area="" asp-controller="Profile" asp-action="Index">Minha conta</a>
+                            }
+                            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button class="btn btn-link nav-link" type="submit">Sair</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">Entrar</a>
+                        }
+                        <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Index">Carrinho</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="bg-light border-top border-bottom">
+            <div class="container d-flex flex-wrap align-items-center gap-3 py-1">
+                <a class="nav-link py-2" asp-area="" asp-controller="Products" asp-action="Index">Todos os produtos</a>
+                @if (User.Identity?.IsAuthenticated == true && User.IsInRole(Roles.Customer))
+                {
+                    <a class="nav-link py-2" asp-area="" asp-controller="Orders" asp-action="Index">Meus pedidos</a>
+                }
+                <span class="ms-auto small text-secondary d-none d-sm-inline">Tecnologia para o seu dia a dia</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-content flex-grow-1">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success" role="status">@success</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger" role="alert">@error</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer bg-dark text-light mt-auto">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="brand footer-brand text-light" asp-area="" asp-controller="Home" asp-action="Index"><span class="brand-mark">T</span><span>Tech<span class="brand-accent">Store</span></span></a>
+                    <p class="text-white-50 mt-3 mb-0">Eletrônicos e informática para estudar, trabalhar e criar.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <strong class="d-block mb-2">Atendimento</strong>
+                    <a class="footer-link" asp-area="" asp-controller="Products" asp-action="Index">Catálogo</a>
+                    <a class="footer-link" asp-area="" asp-controller="Account" asp-action="Register">Criar conta</a>
+                    <a class="footer-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacidade e termos</a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <strong class="d-block mb-2">Sua conta</strong>
+                    <a class="footer-link" asp-area="" asp-controller="Profile" asp-action="Index">Dados pessoais</a>
+                    <a class="footer-link" asp-area="" asp-controller="Orders" asp-action="Index">Acompanhar pedidos</a>
+                </div>
+            </div>
+            <hr class="border-secondary my-4" />
+            <div class="small text-white-50">© @DateTime.Now.Year TechStore · Projeto acadêmico</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

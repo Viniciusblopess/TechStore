@@ -1,0 +1,13 @@
+@model ProductFormViewModel
+<div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+<div class="field"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="field-error"></span></div>
+<div class="field"><label asp-for="Description"></label><textarea asp-for="Description" rows="5" class="form-control"></textarea><span asp-validation-for="Description" class="field-error"></span></div>
+<div class="form-columns">
+    <div class="field"><label asp-for="Price"></label><input asp-for="Price" class="form-control" type="number" min="0.01" step="0.01" /><span asp-validation-for="Price" class="field-error"></span></div>
+    <div class="field"><label asp-for="StockQuantity"></label><input asp-for="StockQuantity" class="form-control" type="number" min="0" /><span asp-validation-for="StockQuantity" class="field-error"></span></div>
+</div>
+<div class="form-columns">
+    <div class="field"><label asp-for="CategoryId"></label><select asp-for="CategoryId" asp-items="(SelectList)ViewBag.Categories" class="form-select"><option value="">Selecione uma categoria</option></select><span asp-validation-for="CategoryId" class="field-error"></span></div>
+    <div class="field"><label asp-for="ImageUrl"></label><input asp-for="ImageUrl" class="form-control" placeholder="https://... ou /images/products/arquivo.svg" /><span asp-validation-for="ImageUrl" class="field-error"></span></div>
+</div>
+<label class="check-field"><input asp-for="IsActive" class="form-check-input" /> Produto ativo no catálogo</label>

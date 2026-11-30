@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Privacidade e termos";
+}
+<section class="page-heading"><div class="eyebrow">INFORMAÇÕES DO PROJETO</div><h1>Privacidade e termos de uso</h1><p>Como os dados são utilizados nesta versão acadêmica da TechStore.</p></section>
+<article class="panel policy-panel">
+    <h2>Uso da aplicação</h2>
+    <p>A TechStore é um projeto acadêmico demonstrativo. O catálogo, o carrinho e o registro de pedidos servem para apresentar o fluxo de uma loja virtual; a aplicação não processa pagamento, emite nota fiscal ou contrata entrega.</p>
+    <h2>Dados da conta</h2>
+    <p>Nome, e-mail, CPF e telefone são usados para criar e identificar a conta. Endereço de entrega e itens comprados são registrados junto ao pedido para permitir sua consulta e acompanhamento.</p>
+    <h2>Segurança</h2>
+    <p>As senhas são tratadas pelo ASP.NET Identity e não são guardadas em texto puro. O acesso ao painel de administração exige autenticação e perfil autorizado.</p>
+    <h2>Dados de pagamento</h2>
+    <p>Não informe números de cartão ou outros dados financeiros. Esta versão não possui integração de pagamento e não solicita essas informações.</p>
+    <div class="notice-box"><strong>Ambiente acadêmico</strong><span>Use apenas os dados necessários para demonstrar o funcionamento do sistema. A versão de desenvolvimento armazena os dados no banco SQLite local.</span></div>
+    <a class="button button-secondary" asp-controller="Account" asp-action="Register">Voltar ao cadastro</a>
+</article>

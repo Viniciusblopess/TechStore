@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+appsettings.Local.json
+secrets.json
+*.db
+*.db-shm
+*.db-wal
+startup.log
+SqlLocalDB.msi
+SqlLocalDB-setup.log
+.dotnet-cli/

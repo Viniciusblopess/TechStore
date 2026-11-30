@@ -1,0 +1,7 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = "Novo produto";
+}
+<nav class="breadcrumbs"><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Painel</a><span>›</span><a asp-action="Index">Produtos</a><span>›</span><span>Novo</span></nav>
+<section class="page-heading"><div class="eyebrow">CADASTRO</div><h1>Novo produto</h1><p>Os campos serão salvos no catálogo da TechStore.</p></section>
+<section class="panel form-panel"><form asp-action="Create" method="post" class="stack-form"><partial name="_Form" model="Model" /><div class="form-actions"><a class="button button-secondary" asp-action="Index">Cancelar</a><button class="button button-primary" type="submit">Salvar produto</button></div></form></section>

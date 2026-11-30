@@ -1,0 +1,28 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Criar conta";
+}
+<section class="auth-layout auth-layout-register">
+    <div class="auth-aside"><span class="auth-aside-mark">T</span><div class="eyebrow eyebrow-light">BEM-VINDO À TECHSTORE</div><h1>Uma conta.<br />Tudo conectado.</h1><p>Crie seu cadastro para finalizar pedidos e acompanhar cada etapa da compra.</p></div>
+    <div class="auth-card">
+        <div class="eyebrow">CADASTRO DE CLIENTE</div><h2>Criar conta</h2><p class="muted">Preencha seus dados para começar.</p>
+        <form asp-action="Register" method="post" class="stack-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="field"><label asp-for="FullName"></label><input asp-for="FullName" class="form-control" autocomplete="name" /><span asp-validation-for="FullName" class="field-error"></span></div>
+            <div class="field"><label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="field-error"></span></div>
+            <div class="form-columns">
+                <div class="field"><label asp-for="CPF"></label><input asp-for="CPF" class="form-control" inputmode="numeric" placeholder="Somente números" /><span asp-validation-for="CPF" class="field-error"></span></div>
+                <div class="field"><label asp-for="PhoneNumber"></label><input asp-for="PhoneNumber" class="form-control" autocomplete="tel" /><span asp-validation-for="PhoneNumber" class="field-error"></span></div>
+            </div>
+            <div class="form-columns">
+                <div class="field"><label asp-for="Password"></label><input asp-for="Password" class="form-control" autocomplete="new-password" /><span asp-validation-for="Password" class="field-error"></span></div>
+                <div class="field"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="ConfirmPassword" class="field-error"></span></div>
+            </div>
+            <label class="check-field terms-check"><input asp-for="AcceptTerms" class="form-check-input" /> <span>Aceito os <a asp-area="" asp-controller="Home" asp-action="Privacy">termos de uso e a política de privacidade</a>.</span></label>
+            <span asp-validation-for="AcceptTerms" class="field-error"></span>
+            <button class="btn btn-primary w-100" type="submit">Criar minha conta</button>
+        </form>
+        <div class="auth-switch">Já tem cadastro? <a asp-action="Login">Entrar</a></div>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

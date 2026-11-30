@@ -1,0 +1,49 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Início";
+}
+
+<section class="hero">
+    <div class="hero-copy">
+        <div class="eyebrow eyebrow-light">TECNOLOGIA DO SEU JEITO</div>
+        <h1>Seu próximo upgrade começa aqui.</h1>
+        <p>Encontre eletrônicos, informática e acessórios com informações claras e estoque atualizado.</p>
+        <a class="button button-light" asp-controller="Products" asp-action="Index">Explorar catálogo <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="device device-laptop"><div class="device-screen"><span>TECH<br />STORE</span></div><div class="device-base"></div></div>
+        <div class="device device-phone"><div class="phone-screen"><span>TS</span></div></div>
+        <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading"><div><div class="eyebrow">NAVEGUE POR</div><h2>Encontre sua categoria</h2></div><a class="link-arrow" asp-controller="Products" asp-action="Index">Ver catálogo <span>→</span></a></div>
+    <div class="category-strip">
+        @foreach (var category in (IEnumerable<Category>)ViewBag.Categories)
+        {
+            <a class="category-tile" asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id">
+                <span class="category-icon">@(category.Name.StartsWith("Not") ? "▰" : category.Name.StartsWith("Comp") ? "◈" : category.Name.StartsWith("Per") ? "⌨" : "♫")</span>
+                <span>@category.Name</span><span class="category-arrow">↗</span>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="section-block section-products">
+    <div class="section-heading"><div><div class="eyebrow">ESCOLHAS PARA VOCÊ</div><h2>Produtos em destaque</h2></div><a class="link-arrow" asp-controller="Products" asp-action="Index">Ver todos <span>→</span></a></div>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state"><h3>Estamos preparando o catálogo</h3><p>Volte em breve para conferir os produtos.</p></div>
+    }
+    else
+    {
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+            @foreach (var product in Model)
+            {
+                <div class="col"><partial name="_ProductCard" model="product" /></div>
+            }
+        </div>
+    }
+</section>

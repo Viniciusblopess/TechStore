@@ -1,0 +1,6 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = "Nova categoria";
+}
+<section class="page-heading"><div class="eyebrow">CADASTRO</div><h1>Nova categoria</h1><p>Crie uma categoria para organizar os produtos.</p></section>
+<section class="panel form-panel"><form asp-action="Create" method="post" class="stack-form"><partial name="_Form" model="Model" /><div class="form-actions"><a class="button button-secondary" asp-action="Index">Cancelar</a><button class="button button-primary" type="submit">Salvar categoria</button></div></form></section>

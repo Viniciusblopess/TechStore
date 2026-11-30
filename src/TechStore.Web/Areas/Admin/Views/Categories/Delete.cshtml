@@ -1,0 +1,6 @@
+@model Category
+@{
+    ViewData["Title"] = "Excluir categoria";
+}
+<section class="page-heading"><div class="eyebrow">EXCLUSÃO</div><h1>Excluir categoria</h1><p>Confirme a ação para continuar.</p></section>
+<section class="panel confirm-panel"><div class="confirm-icon">!</div><h2>@Model.Name</h2><p>@Model.Products.Count produto(s) vinculado(s).</p><p class="muted">Se houver produtos associados, a categoria e seus produtos serão inativados para preservar os registros.</p><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions"><a class="button button-secondary" asp-action="Index">Voltar</a><button class="button button-danger" type="submit">Confirmar exclusão</button></form></section>

@@ -1,0 +1,26 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Finalizar pedido";
+    var cart = (CartPageViewModel)ViewBag.Cart;
+}
+<section class="page-heading"><div class="eyebrow">ÚLTIMA ETAPA</div><h1>Finalizar pedido</h1><p>Informe o endereço de entrega e revise o resumo.</p></section>
+<div class="checkout-layout">
+    <section class="panel checkout-panel">
+        <h2>Endereço de entrega</h2>
+        <form asp-action="Checkout" method="post" class="stack-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="field"><label asp-for="ShippingAddress"></label><textarea asp-for="ShippingAddress" class="form-control" rows="4" autocomplete="street-address" placeholder="Rua, número, complemento, bairro, cidade e CEP"></textarea><span asp-validation-for="ShippingAddress" class="field-error"></span></div>
+            <div class="notice-box"><strong>Pagamento</strong><span>Esta versão acadêmica registra o pedido sem processar pagamento real.</span></div>
+            <button class="btn btn-primary" type="submit">Confirmar pedido · @cart.Total.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</button>
+        </form>
+    </section>
+    <aside class="panel order-summary">
+        <h2>Resumo</h2>
+        @foreach (var item in cart.Items)
+        {
+            <div class="summary-product"><span>@item.Quantity × @item.ProductName</span><strong>@item.Subtotal.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</strong></div>
+        }
+        <div class="summary-total"><span>Total</span><strong>@cart.Total.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</strong></div>
+        <p class="summary-note">Ao confirmar, o sistema valida as quantidades e atualiza o estoque junto com o registro do pedido.</p>
+    </aside>
+</div>

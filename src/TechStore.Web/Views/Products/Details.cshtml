@@ -1,0 +1,40 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav class="breadcrumbs" aria-label="Navegação estrutural"><a asp-controller="Home" asp-action="Index">Início</a><span>›</span><a asp-action="Index">Catálogo</a><span>›</span><span>@Model.Name</span></nav>
+<section class="product-detail">
+    <div class="detail-image">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img class="img-fluid" src="@Model.ImageUrl" alt="@Model.Name" />
+        }
+        else
+        {
+            <span class="product-placeholder product-placeholder-large" aria-hidden="true">⌘</span>
+        }
+    </div>
+    <div class="detail-copy">
+        <div class="eyebrow">@Model.Category?.Name</div>
+        <h1>@Model.Name</h1>
+        <p class="detail-description">@Model.Description</p>
+        <div class="detail-price">@Model.Price.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</div>
+        @if (Model.StockQuantity > 0)
+        {
+            <div class="availability"><span class="availability-dot"></span>Em estoque · @Model.StockQuantity unidade(s) disponível(is)</div>
+            <form asp-controller="Cart" asp-action="Add" method="post" class="detail-buy-form">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <label class="sr-only" for="quantity">Quantidade</label>
+                <input id="quantity" class="quantity-input" type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" />
+                <button class="button button-primary" type="submit">Adicionar ao carrinho</button>
+            </form>
+        }
+        else
+        {
+            <div class="availability availability-out">Produto indisponível no momento</div>
+            <button class="button button-disabled" disabled>Sem estoque</button>
+        }
+        <div class="detail-note"><span>✓</span> Estoque conferido antes da confirmação do pedido</div>
+    </div>
+</section>

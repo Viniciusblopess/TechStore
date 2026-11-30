@@ -1,0 +1,44 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+<section class="page-heading">
+    <div class="eyebrow">CATÁLOGO TECHSTORE</div>
+    <h1>Produtos</h1>
+    <p>Pesquise e filtre para encontrar o que precisa.</p>
+</section>
+
+<div class="catalog-layout">
+    <aside class="filter-panel">
+        <h2>Filtrar produtos</h2>
+        <form method="get" asp-controller="Products" asp-action="Index" class="filter-form">
+            <div class="field"><label for="q">Buscar</label><input class="form-control" id="q" name="q" value="@ViewBag.Query" placeholder="Nome ou palavra-chave" /></div>
+            <div class="field"><label for="categoryId">Categoria</label><select class="form-select" id="categoryId" name="categoryId" asp-items="(SelectList)ViewBag.Categories"><option value="">Todas as categorias</option></select></div>
+            <div class="filter-price-row">
+                <div class="field"><label for="minPrice">Preço mínimo</label><input class="form-control" id="minPrice" name="minPrice" type="number" min="0" step="0.01" value="@ViewBag.MinPrice" placeholder="R$ 0" /></div>
+                <div class="field"><label for="maxPrice">Preço máximo</label><input class="form-control" id="maxPrice" name="maxPrice" type="number" min="0" step="0.01" value="@ViewBag.MaxPrice" placeholder="Sem limite" /></div>
+            </div>
+            <label class="check-field"><input class="form-check-input" type="checkbox" name="inStock" value="true" checked="@(ViewBag.InStock == true)" /> Somente em estoque</label>
+            <button class="btn btn-primary w-100" type="submit">Aplicar filtros</button>
+            <a class="clear-filters" asp-controller="Products" asp-action="Index">Limpar filtros</a>
+        </form>
+    </aside>
+
+    <section class="catalog-results" aria-live="polite">
+        <div class="results-toolbar"><span><strong>@Model.Count</strong> produto(s) encontrado(s)</span></div>
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state"><span class="empty-icon">⌕</span><h2>Nenhum produto encontrado</h2><p>Tente mudar a busca ou remover algum filtro.</p></div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+                @foreach (var product in Model)
+                {
+                    <div class="col"><partial name="_ProductCard" model="product" /></div>
+                }
+            </div>
+        }
+    </section>
+</div>

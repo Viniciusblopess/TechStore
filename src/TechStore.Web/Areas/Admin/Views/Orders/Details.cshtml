@@ -1,0 +1,16 @@
+@model Order
+@{
+    ViewData["Title"] = $"Pedido #{Model.Id}";
+}
+<nav class="breadcrumbs"><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Painel</a><span>›</span><a asp-action="Index">Pedidos</a><span>›</span><span>#@Model.Id</span></nav>
+<section class="page-heading"><div class="eyebrow">ACOMPANHAMENTO DE VENDA</div><h1>Pedido #@Model.Id</h1><p>Criado em @Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm") · Atualizado em @Model.UpdatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p></section>
+<div class="order-detail-layout">
+    <section class="panel"><h2>Cliente e entrega</h2><div class="detail-meta"><strong>@Model.Customer?.FullName</strong><span>@Model.Customer?.Email</span><span>@Model.Customer?.PhoneNumber</span></div><div class="notice-box"><strong>Endereço</strong><span>@Model.ShippingAddress</span></div><h2 class="spaced-heading">Itens</h2>
+        <div class="order-item-list">@foreach (var item in Model.Items) { <div class="order-item-row"><div><strong>@item.ProductName</strong><span>@item.Quantity unidade(s) × @item.UnitPrice.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</span></div><strong>@((item.Quantity * item.UnitPrice).ToString("C", CultureInfo.GetCultureInfo("pt-BR")))</strong></div> }</div>
+        <div class="summary-total"><span>Total do pedido</span><strong>@Model.Total.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</strong></div>
+    </section>
+    <aside class="panel"><h2>Status da venda</h2><p>Status atual: <span class="status-pill">@Model.Status.DisplayName()</span></p>
+        <form asp-action="UpdateStatus" method="post" class="stack-form"><input type="hidden" name="OrderId" value="@Model.Id" /><div class="field"><label for="Status">Atualizar status</label><select id="Status" name="Status">@foreach (OrderStatus status in (OrderStatus[])ViewBag.Statuses) { <option value="@status" selected="@(Model.Status == status)">@status.DisplayName()</option> }</select></div><button class="button button-primary button-full" type="submit">Salvar status</button></form>
+        <p class="summary-note">Ao cancelar um pedido, as quantidades reservadas serão devolvidas ao estoque.</p><a class="link-arrow" asp-action="Index">← Voltar aos pedidos</a>
+    </aside>
+</div>

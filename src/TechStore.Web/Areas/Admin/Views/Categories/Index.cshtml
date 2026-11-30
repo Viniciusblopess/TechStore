@@ -1,0 +1,14 @@
+@model IReadOnlyList<Category>
+@{
+    ViewData["Title"] = "Categorias";
+}
+<section class="page-heading admin-heading"><div><div class="eyebrow">PAINEL ADMINISTRATIVO</div><h1>Categorias</h1><p>Organize os produtos em grupos fáceis de navegar.</p></div><a class="button button-primary" asp-action="Create">+ Nova categoria</a></section>
+<section class="panel table-panel">
+    <div class="admin-filter"><span class="muted">@Model.Count categoria(s)</span><a class="table-link" asp-action="Index" asp-route-showInactive="@(!(bool)ViewBag.ShowInactive)">@(ViewBag.ShowInactive == true ? "Ocultar inativas" : "Incluir inativas")</a></div>
+    <table class="table table-hover align-middle data-table"><thead><tr><th>Categoria</th><th>Descrição</th><th>Produtos vinculados</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+    @foreach (var category in Model)
+    {
+        <tr><td class="table-primary">@category.Name</td><td>@category.Description</td><td>@category.Products.Count</td><td>@(category.IsActive ? "Ativa" : "Inativa")</td><td class="table-actions"><a asp-action="Edit" asp-route-id="@category.Id">Editar</a><a class="danger-link" asp-action="Delete" asp-route-id="@category.Id">Excluir</a></td></tr>
+    }
+    </tbody></table>
+</section>

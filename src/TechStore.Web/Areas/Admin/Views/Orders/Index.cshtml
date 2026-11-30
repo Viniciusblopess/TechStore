@@ -1,0 +1,21 @@
+@model IReadOnlyList<Order>
+@{
+    ViewData["Title"] = "Pedidos";
+}
+<section class="page-heading"><div class="eyebrow">PAINEL ADMINISTRATIVO</div><h1>Pedidos e vendas</h1><p>Consulte as vendas registradas e acompanhe o andamento de cada pedido.</p></section>
+<section class="panel table-panel">
+    <form method="get" class="admin-filter"><label for="status">Filtrar status</label><select class="form-select" id="status" name="status"><option value="">Todos</option>@foreach (OrderStatus status in (OrderStatus[])ViewBag.Statuses) { <option value="@status" selected="@(ViewBag.SelectedStatus?.ToString() == status.ToString())">@status</option> }</select><button class="btn btn-outline-primary" type="submit">Filtrar</button></form>
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state compact-empty"><h2>Nenhum pedido registrado</h2><p>Os pedidos finalizados pelos clientes serão exibidos aqui.</p></div>
+    }
+    else
+    {
+        <table class="table table-hover align-middle data-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>
+        @foreach (var order in Model)
+        {
+            <tr><td class="table-primary">#@order.Id</td><td>@order.Customer?.FullName <span class="muted small">@order.Customer?.Email</span></td><td>@order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td><span class="status-pill">@order.Status.DisplayName()</span></td><td>@order.Total.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</td><td><a class="table-link" asp-action="Details" asp-route-id="@order.Id">Gerenciar →</a></td></tr>
+        }
+        </tbody></table>
+    }
+</section>

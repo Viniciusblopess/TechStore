@@ -1,0 +1,21 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Minha conta";
+}
+<section class="page-heading"><div class="eyebrow">SUA CONTA</div><h1>Dados pessoais</h1><p>Revise e atualize as informações do seu cadastro.</p></section>
+<div class="settings-layout">
+    <nav class="settings-nav"><a class="active" asp-controller="Profile" asp-action="Index">Dados pessoais</a><a asp-controller="Orders" asp-action="Index">Meus pedidos</a></nav>
+    <section class="panel settings-panel">
+        <h2>Informações do cadastro</h2>
+        <form asp-action="Index" method="post" class="stack-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="field"><label asp-for="FullName"></label><input asp-for="FullName" class="form-control" autocomplete="name" /><span asp-validation-for="FullName" class="field-error"></span></div>
+            <div class="field"><label asp-for="Email"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="field-error"></span></div>
+            <div class="form-columns">
+                <div class="field"><label asp-for="CPF"></label><input asp-for="CPF" class="form-control" inputmode="numeric" /><span asp-validation-for="CPF" class="field-error"></span></div>
+                <div class="field"><label asp-for="PhoneNumber"></label><input asp-for="PhoneNumber" class="form-control" autocomplete="tel" /><span asp-validation-for="PhoneNumber" class="field-error"></span></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Salvar alterações</button>
+        </form>
+    </section>
+</div>

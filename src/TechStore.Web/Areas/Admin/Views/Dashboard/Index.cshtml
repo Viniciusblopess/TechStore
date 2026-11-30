@@ -1,0 +1,31 @@
+@model IReadOnlyList<Order>
+@{
+    ViewData["Title"] = "Painel administrativo";
+}
+<section class="page-heading admin-heading"><div><div class="eyebrow">ÁREA RESTRITA · ADMINISTRAÇÃO</div><h1>Painel da TechStore</h1><p>Visão geral do catálogo, estoque e pedidos.</p></div><a class="button button-primary" asp-area="Admin" asp-controller="Products" asp-action="Create">+ Novo produto</a></section>
+<section class="metric-grid">
+    <article class="metric-card"><span>Produtos ativos</span><strong>@ViewBag.ProductCount</strong><span class="metric-icon">◈</span></article>
+    <article class="metric-card"><span>Estoque baixo</span><strong>@ViewBag.LowStockCount</strong><span class="metric-caption">5 unidades ou menos</span><span class="metric-icon">⌁</span></article>
+    <article class="metric-card"><span>Pedidos aguardando</span><strong>@ViewBag.PendingOrderCount</strong><span class="metric-icon">↗</span></article>
+    <article class="metric-card"><span>Vendas não canceladas</span><strong>@(((decimal)ViewBag.SalesTotal).ToString("C0", CultureInfo.GetCultureInfo("pt-BR")))</strong><span class="metric-caption">Total registrado</span><span class="metric-icon">R$</span></article>
+</section>
+<section class="admin-shortcuts">
+    <a class="shortcut-card" asp-area="Admin" asp-controller="Products" asp-action="Index"><span>◈</span><div><strong>Produtos e estoque</strong><small>Cadastrar, alterar ou excluir produtos</small></div><b>→</b></a>
+    <a class="shortcut-card" asp-area="Admin" asp-controller="Categories" asp-action="Index"><span>▦</span><div><strong>Categorias</strong><small>Organizar o catálogo</small></div><b>→</b></a>
+    <a class="shortcut-card" asp-area="Admin" asp-controller="Orders" asp-action="Index"><span>↗</span><div><strong>Pedidos</strong><small>Acompanhar e atualizar status</small></div><b>→</b></a>
+</section>
+<section class="panel table-panel admin-recent"><div class="panel-heading"><div><div class="eyebrow">ATIVIDADE RECENTE</div><h2>Últimos pedidos</h2></div><a class="table-link" asp-area="Admin" asp-controller="Orders" asp-action="Index">Ver todos →</a></div>
+    @if (Model.Count == 0)
+    {
+        <p class="muted">Ainda não há pedidos registrados.</p>
+    }
+    else
+    {
+        <table class="table table-hover align-middle data-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>
+        @foreach (var order in Model)
+        {
+            <tr><td class="table-primary">#@order.Id</td><td>@order.Customer?.FullName</td><td>@order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td><span class="status-pill">@order.Status.DisplayName()</span></td><td>@order.Total.ToString("C", CultureInfo.GetCultureInfo("pt-BR"))</td><td><a class="table-link" asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">Detalhes →</a></td></tr>
+        }
+        </tbody></table>
+    }
+</section>
